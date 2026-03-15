@@ -1,8 +1,17 @@
 # scaffold-agent-v3
 
-`scaffold-agent-v3` is a lightweight Node.js CLI that uses an LLM to guide users through frontend project setup and generate a scaffold into a target directory.
+[中文说明](./README.zh-CN.md)
 
-You describe the project in natural language, the CLI asks follow-up questions such as framework, language, state management, UI library, and optional modules, then writes the generated files for you.
+`scaffold-agent-v3` is a lightweight Node.js CLI for generating frontend project scaffolds with an LLM-guided workflow.
+
+Describe the project in natural language, answer a few interactive questions, and the CLI will generate a runnable scaffold into a dedicated project folder under your chosen output directory.
+
+## Why This Project
+
+- Conversational project setup instead of editing template files by hand
+- Multi-provider model support with a simple `.env` configuration
+- Interactive terminal UX with arrow-key selection for single and multi-choice questions
+- Generates files directly to a unique `output/<project-name>` directory
 
 ## Features
 
@@ -10,6 +19,7 @@ You describe the project in natural language, the CLI asks follow-up questions s
 - Supports multiple model providers: DeepSeek, Qwen, Zhipu GLM, Claude
 - Uses tool calling to structure the question-and-generation workflow
 - Writes generated files directly to a chosen output directory
+- Creates a separate folder for each generated project and avoids name collisions
 - No third-party runtime dependencies
 
 ## Supported Targets
@@ -75,6 +85,13 @@ Create a React admin dashboard project
 ```
 
 The CLI will continue asking for configuration details and then generate the scaffold in the directory you choose.
+
+## Example Flow
+
+1. Enter a prompt such as `Create a React admin dashboard project`
+2. Choose framework, language, state management, UI library, and optional features
+3. Enter a project name or let the generator derive one
+4. The scaffold is written to `output/<project-name>`
 
 ## Project Structure
 
